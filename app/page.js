@@ -30,7 +30,16 @@ export default function Home() {
       }
     }
     load();
-    return () => { alive = false; };
+    const refreshWhenVisible = () => { if (document.visibilityState === "visible") load(); };
+    window.addEventListener("focus", refreshWhenVisible);
+    document.addEventListener("visibilitychange", refreshWhenVisible);
+    window.addEventListener("pageshow", refreshWhenVisible);
+    return () => {
+      alive = false;
+      window.removeEventListener("focus", refreshWhenVisible);
+      document.removeEventListener("visibilitychange", refreshWhenVisible);
+      window.removeEventListener("pageshow", refreshWhenVisible);
+    };
   }, []);
 
   const visibleLinks = useMemo(() => links.filter((item) => item.section === tab), [links, tab]);
@@ -50,7 +59,7 @@ export default function Home() {
   }
 
   return (
-    <main className={profile.background_type === "image" || profile.background_type === "video" ? "page-shell custom-background" : "page-shell"}>
+    <main className={["image","video","youtube"].includes(profile.background_type) ? "page-shell custom-background" : "page-shell"}>
       {profile.background_type === "image" && profile.background_url && <div className="custom-bg-image" style={{ backgroundImage: `url("${profile.background_url}")` }} />}
       {profile.background_type === "video" && profile.background_url && <video className="custom-bg-video" src={profile.background_url} autoPlay muted loop playsInline />}
       {youtubeBackground && <div className="custom-bg-youtube"><iframe src={youtubeBackground} title="Gentle link background video" allow="autoplay; encrypted-media; picture-in-picture" referrerPolicy="strict-origin-when-cross-origin" /></div>}
