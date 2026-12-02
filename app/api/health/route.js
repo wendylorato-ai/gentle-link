@@ -1,9 +1,9 @@
 import {NextResponse} from "next/server";
 export const runtime="nodejs";
 export async function GET(){
-  const base=(process.env.NEXT_PUBLIC_SUPABASE_URL||"").replace(/\/+$/,"");
+  const base=(process.env.NEXT_PUBLIC_SUPABASE_URL||"").trim().replace(/\/+$/,"");
   const key=process.env.SUPABASE_SECRET_KEY||"";
-  const checks={supabaseUrlConfigured:!!base,supabaseSecretConfigured:!!key,adminCodeConfigured:!!process.env.GENTLE_LINK_ADMIN_CODE};
+  let host=null;try{host=base?new URL(base).hostname:null;}catch{}\n  const checks={supabaseUrlConfigured:!!base,supabaseUrlHost:host,supabaseSecretConfigured:!!key,adminCodeConfigured:!!process.env.GENTLE_LINK_ADMIN_CODE};
   if(!base||!key)return NextResponse.json({ok:false,checks,supabase:{reachable:false,error:"Missing server environment variable."}},{status:503});
   try{
     const r=await fetch(base+"/rest/v1/site_settings?select=id&limit=1",{headers:{apikey:key},cache:"no-store"});
