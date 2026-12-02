@@ -15,22 +15,19 @@ export default function Home() {
   useEffect(() => {
     let alive = true;
     async function load() {
-      if (!supabaseUrl || !publishableKey) { setLoading(false); return; }
-      const headers = { apikey: publishableKey };
       try {
-        const [settingsRes, linksRes] = await Promise.all([
-          fetch(`${supabaseUrl}/rest/v1/site_settings?select=*&id=eq.1`, { headers, cache: "no-store" }),
-          fetch(`${supabaseUrl}/rest/v1/links?select=*&is_active=eq.true&order=sort_order.asc`, { headers, cache: "no-store" })
-        ]);
-        if (!settingsRes.ok || !linksRes.ok) throw new Error("Content unavailable");
-        const settings = await settingsRes.json();
-        const rows = await linksRes.json();
+        const response = await fetch("/api/public", { cache: "no-store" });
+        const payload = await response.json();
+        if (!response.ok) throw new Error(payload.error || payload.details || "Public content could not be loaded.");
         if (alive) {
-          if (settings[0]) setProfile({ ...fallbackProfile, ...settings[0] });
-          setLinks(Array.isArray(rows) ? rows : []);
+          if (payload.settings) setProfile({ ...fallbackProfile, ...payload.settings });
+          setLinks(Array.isArray(payload.links) ? payload.links : []);
         }
-      } catch { /* Keep the graceful starter profile visible if the database is unavailable. */ }
-      finally { if (alive) setLoading(false); }
+      } catch (error) {
+        if (alive) console.error("Gentle link public content:", error);
+      } finally {
+        if (alive) setLoading(false);
+      }
     }
     load();
     return () => { alive = false; };
