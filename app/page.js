@@ -16,7 +16,7 @@ export default function Home() {
     let alive = true;
     async function load() {
       if (!supabaseUrl || !publishableKey) { setLoading(false); return; }
-      const headers = { apikey: publishableKey, Authorization: `Bearer ${publishableKey}` };
+      const headers = { apikey: publishableKey };
       try {
         const [settingsRes, linksRes] = await Promise.all([
           fetch(`${supabaseUrl}/rest/v1/site_settings?select=*&id=eq.1`, { headers, cache: "no-store" }),
