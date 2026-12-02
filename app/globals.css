@@ -51,3 +51,17 @@ body{font-family:'DM Sans',sans-serif;color:var(--ink);-webkit-font-smoothing:an
 .footer-heart{color:#c3a9ed;font-size:10px}
 @media(max-width:520px){.page-shell{padding:28px 14px}.profile-card{padding:25px 17px 20px;border-radius:24px}.brand-mark{margin-bottom:18px}.link-card{min-height:73px}.link-thumb{width:50px;height:50px;flex-basis:50px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Clear-glass refinement: let uploaded photo/video remain the visual focus. */
+.profile-card{background:transparent!important;border:1px solid #ffffff1c!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.ambient-wash{background:linear-gradient(180deg,#09061208 0%,#09061218 55%,#09061230 100%)!important}
+.tabs{background:#100b1b12!important;border:1px solid #ffffff30!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:0 4px 20px #08051012}
+.tab{color:#fff!important;text-shadow:0 2px 5px #080510,0 0 12px #080510}
+.tab.active{background:#d6c5ff2b!important;border:1px solid #f0e7ff70!important;box-shadow:0 4px 18px #08051022!important;color:#fff!important}
+.link-card{background:#100b1b12!important;border:1px solid #ffffff45!important;box-shadow:0 5px 20px #0805101c,0 1px 0 #ffffff24 inset!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.link-card:hover{background:#d7c5ff20!important;border-color:#f0e7ff9c!important;box-shadow:0 8px 24px #08051030,0 0 20px #d7c5ff20!important}
+.link-title{color:#fff!important;text-shadow:0 2px 4px #080510,0 0 12px #080510,0 1px 1px #080510!important}
+.link-kicker,.bio,.profile-card h1,.profile-heading .eyebrow{text-shadow:0 2px 5px #080510,0 0 14px #080510!important}
+.link-arrow{background:#ffffff20!important;border-color:#ffffff55!important;box-shadow:0 2px 9px #08051025}
+.empty-state{background:#100b1b10!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+@media(max-width:520px){.profile-card{border-color:transparent!important;padding-left:8px;padding-right:8px}}
