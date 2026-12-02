@@ -1,7 +1,7 @@
 import {NextResponse} from "next/server";
 import {createHmac,timingSafeEqual,randomUUID} from "node:crypto";
 export const runtime="nodejs";
-const base=process.env.NEXT_PUBLIC_SUPABASE_URL,key=process.env.SUPABASE_SECRET_KEY,code=process.env.GENTLE_LINK_ADMIN_CODE,cookie="gentle_link_admin";
+const base=(process.env.NEXT_PUBLIC_SUPABASE_URL||"").trim().replace(/\/+$/,""),key=process.env.SUPABASE_SECRET_KEY,code=process.env.GENTLE_LINK_ADMIN_CODE,cookie="gentle_link_admin";
 function token(){return code&&key?createHmac("sha256",code+":"+key).update("gentle-link-admin").digest("hex"):"";}
 function auth(req){const a=req.cookies.get(cookie)?.value||"",b=token();return !!b&&a.length===b.length&&timingSafeEqual(Buffer.from(a),Buffer.from(b));}
 const out=(v,s=200)=>NextResponse.json(v,{status:s});
