@@ -50,7 +50,7 @@ export default function Home() {
   }
 
   return (
-    <main className={profile.background_type === "image" || profile.background_type === "video" ? "page-shell custom-background" : "page-shell"}>
+    <main className={["image","video","youtube"].includes(profile.background_type) ? "page-shell custom-background" : "page-shell"}>
       {profile.background_type === "image" && profile.background_url && <div className="custom-bg-image" style={{ backgroundImage: `url("${profile.background_url}")` }} />}
       {profile.background_type === "video" && profile.background_url && <video className="custom-bg-video" src={profile.background_url} autoPlay muted loop playsInline />}
       {youtubeBackground && <div className="custom-bg-youtube"><iframe src={youtubeBackground} title="Gentle link background video" allow="autoplay; encrypted-media; picture-in-picture" referrerPolicy="strict-origin-when-cross-origin" /></div>}
