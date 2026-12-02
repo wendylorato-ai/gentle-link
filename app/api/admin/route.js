@@ -87,11 +87,13 @@ export async function POST(req){
       let data={};
       try{data=raw?JSON.parse(raw):{};}catch{}
       if(!signed.ok)throw Error(data.message||data.error||raw||"Could not prepare secure upload.");
-      const signedPath=data.url||data.signedUrl;
-      if(!signedPath)throw Error("Storage did not return a signed upload URL.");
-      const uploadUrl=new URL(signedPath,base).toString();
+      const signedPath=data.signedURL||data.signedUrl||data.url||"";
+      let uploadToken=data.token||"";
+      if(!uploadToken&&signedPath){try{uploadToken=new URL(signedPath,base).searchParams.get("token")||"";}catch{}}
+      if(!uploadToken)throw Error("Storage did not return a signed upload token.");
+      const uploadUrl=base+"/storage/v1/object/upload/sign/"+bucket+"/"+encodedPath+"?token="+encodeURIComponent(uploadToken);
       const publicUrl=base+"/storage/v1/object/public/"+bucket+"/"+encodedPath;
-      return out({uploadUrl,publicUrl,path});
+      return out({uploadUrl,publicUrl,path,token:uploadToken});
     }
 
     if(["create_link","update_link"].includes(b.action)){
