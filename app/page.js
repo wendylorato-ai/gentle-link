@@ -34,6 +34,16 @@ export default function Home() {
   }, []);
 
   const visibleLinks = useMemo(() => links.filter((item) => item.section === tab), [links, tab]);
+  function youtubeEmbed(value) {
+    try {
+      const u = new URL(value);
+      let id = "";
+      if (u.hostname.includes("youtu.be")) id = u.pathname.slice(1);
+      else if (u.hostname.includes("youtube.com")) id = u.searchParams.get("v") || (u.pathname.startsWith("/embed/") ? u.pathname.split("/")[2] : u.pathname.startsWith("/shorts/") ? u.pathname.split("/")[2] : "");
+      return id ? "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?autoplay=1&mute=1&loop=1&playlist=" + encodeURIComponent(id) + "&controls=0&playsinline=1&rel=0" : "";
+    } catch { return ""; }
+  }
+  const youtubeBackground = profile.background_type === "youtube" ? youtubeEmbed(profile.background_url) : "";
 
   async function trackClick(id) {
     try { await fetch("/api/click", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ link_id: id }) }); } catch {}
@@ -43,6 +53,8 @@ export default function Home() {
     <main className={profile.background_type === "image" || profile.background_type === "video" ? "page-shell custom-background" : "page-shell"}>
       {profile.background_type === "image" && profile.background_url && <div className="custom-bg-image" style={{ backgroundImage: `url("${profile.background_url}")` }} />}
       {profile.background_type === "video" && profile.background_url && <video className="custom-bg-video" src={profile.background_url} autoPlay muted loop playsInline />}
+      {youtubeBackground && <div className="custom-bg-youtube"><iframe src={youtubeBackground} title="Gentle link background video" allow="autoplay; encrypted-media; picture-in-picture" referrerPolicy="strict-origin-when-cross-origin" /></div>}
+      {(profile.background_type === "video" || profile.background_type === "youtube" || profile.background_type === "image") && <div className="background-shade" aria-hidden="true" />}
       <div className="starfield" aria-hidden="true"><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /></div>
       <div className="nebula nebula-a" /><div className="nebula nebula-b" />
       <section className="profile-card" aria-label="Gentle link profile">
