@@ -30,7 +30,16 @@ export default function Home() {
       }
     }
     load();
-    return () => { alive = false; };
+    const refreshWhenVisible = () => { if (document.visibilityState === "visible") load(); };
+    window.addEventListener("focus", refreshWhenVisible);
+    document.addEventListener("visibilitychange", refreshWhenVisible);
+    window.addEventListener("pageshow", refreshWhenVisible);
+    return () => {
+      alive = false;
+      window.removeEventListener("focus", refreshWhenVisible);
+      document.removeEventListener("visibilitychange", refreshWhenVisible);
+      window.removeEventListener("pageshow", refreshWhenVisible);
+    };
   }, []);
 
   const visibleLinks = useMemo(() => links.filter((item) => item.section === tab), [links, tab]);
