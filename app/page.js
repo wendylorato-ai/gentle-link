@@ -65,9 +65,8 @@ export default function Home() {
       <div className="starfield" aria-hidden="true"><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /></div>
       <div className="nebula nebula-a" /><div className="nebula nebula-b" />
       <section className="profile-card" aria-label="Gentle link profile">
-        <div className="brand-mark" aria-hidden="true"><span>g</span></div>
         <div className="avatar-wrap">
-          {profile.profile_image_url ? <img className="avatar" src={profile.profile_image_url} alt={profile.display_name || "Profile"} /> : <div className="avatar avatar-placeholder">g.</div>}
+          {profile.profile_image_url ? <img className="avatar" src={profile.profile_image_url} alt={profile.display_name || "Profile"} /> : <div className="avatar avatar-placeholder" aria-hidden="true" />}
           <span className="online-dot" />
         </div>
         <div className="profile-heading">
