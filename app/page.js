@@ -47,7 +47,7 @@ export default function Home() {
       let id = "";
       if (u.hostname.includes("youtu.be")) id = u.pathname.slice(1);
       else if (u.hostname.includes("youtube.com")) id = u.searchParams.get("v") || (u.pathname.startsWith("/embed/") ? u.pathname.split("/")[2] : u.pathname.startsWith("/shorts/") ? u.pathname.split("/")[2] : "");
-      return id ? "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?autoplay=1&mute=1&loop=1&playlist=" + encodeURIComponent(id) + "&controls=0&playsinline=1&rel=0" : "";
+      return id ? "https://www.youtube.com/embed/" + encodeURIComponent(id) + "?autoplay=1&mute=1&loop=1&playlist=" + encodeURIComponent(id) + "&controls=0&playsinline=1&rel=0&enablejsapi=1" : "";
     } catch { return ""; }
   }
   const youtubeBackground = profile.background_type === "youtube" ? youtubeEmbed(profile.background_url) : "";
@@ -60,7 +60,7 @@ export default function Home() {
     <main className={["image", "video", "youtube"].includes(profile.background_type) ? "page-shell custom-background" : "page-shell"}>
       {profile.background_type === "image" && profile.background_url && <div className="custom-bg-image" style={{ backgroundImage: `url("${profile.background_url}")` }} />}
       {profile.background_type === "video" && profile.background_url && <video className="custom-bg-video" src={profile.background_url} autoPlay muted loop playsInline />}
-      {youtubeBackground && <div className="custom-bg-youtube"><iframe src={youtubeBackground} title="Gentle link background video" allow="autoplay; encrypted-media; picture-in-picture" referrerPolicy="strict-origin-when-cross-origin" /></div>}
+      {youtubeBackground && <div className="custom-bg-youtube"><iframe src={youtubeBackground} title="Gentle link background video" allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen={false} referrerPolicy="strict-origin-when-cross-origin" /></div>}
       <div className="ambient-wash" aria-hidden="true" />
       <div className="starfield" aria-hidden="true"><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /></div>
       <div className="nebula nebula-a" /><div className="nebula nebula-b" />
@@ -76,15 +76,14 @@ export default function Home() {
         </div>
         <div className="content-divider"><span>EXPLORE</span></div>
         <nav className="tabs" aria-label="Profile sections">
-          <button className={tab === "links" ? "tab active" : "tab"} onClick={() => setTab("links")}><span className="tab-symbol">↗</span> Links</button>
-          <button className={tab === "shop" ? "tab active" : "tab"} onClick={() => setTab("shop")}><span className="tab-symbol">✧</span> Shop</button>
+          <button className={tab === "links" ? "tab active" : "tab"} onClick={() => setTab("links")}>Links</button>
+          <button className={tab === "shop" ? "tab active" : "tab"} onClick={() => setTab("shop")}><span className="tab-symbol shop-symbol" aria-hidden="true">▣</span>Shop</button>
         </nav>
         <div className="link-list">
           {visibleLinks.map((item, index) => (
             <a className="link-card" href={item.destination_url} target="_blank" rel="noopener noreferrer" key={item.id} onClick={() => trackClick(item.id)}>
-              {item.thumbnail_url ? <img className="link-thumb" src={item.thumbnail_url} alt="" loading="lazy" /> : <span className="link-thumb thumb-fallback">{tab === "shop" ? "✦" : "↗"}</span>}
-              <span className="link-copy"><span className="link-kicker">{tab === "shop" ? "FEATURED ITEM" : `LINK  ${String(index + 1).padStart(2, "0")}`}</span><span className="link-title">{item.title}</span></span>
-              <span className="link-arrow" aria-hidden="true">↗</span>
+              {item.thumbnail_url ? <img className="link-thumb" src={item.thumbnail_url} alt="" loading="lazy" /> : <span className="link-thumb thumb-fallback">{tab === "shop" ? "▣" : "✦"}</span>}
+              <span className="link-copy"><span className="link-title">{item.title}</span></span>
             </a>
           ))}
           {!visibleLinks.length && <div className="empty-state">{loading ? "Gathering everything for you…" : tab === "shop" ? "New finds are on their way." : "Links will appear here soon."}</div>}
