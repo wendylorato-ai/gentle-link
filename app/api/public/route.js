@@ -34,7 +34,7 @@ async function ensureFeaturedLinks(base,key){
 }
 
 export async function GET(){
-  const base=(process.env.NEXT_PUBLIC_SUPABASE_URL||"").trim().replace(/\\/+$/,"");
+  const base=(process.env.NEXT_PUBLIC_SUPABASE_URL||"").trim().replace(/\/+$/,"");
   const key=process.env.SUPABASE_SECRET_KEY||"";
   if(!base||!key)return NextResponse.json({error:"Public content service is not configured."},{status:503});
   try{
